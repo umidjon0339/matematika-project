@@ -1,26 +1,296 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ==========================================================================
+   Design tokens
+   One neutral base + one colour world per education level.
+   ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Neutrals */
+  --color-paper: #fff9ea;
+  --color-surface: #ffffff;
+  --color-ink: #0e1b2c;
+  --color-ink-2: #45556a;
+  --color-ink-3: #758396;
+  --color-line: #ece2c9;
+
+  /* Brand (state blue, tuned for AA contrast on white) */
+  --color-brand: #0a6f9e;
+  --color-brand-soft: #e2f0f6;
+
+  /* Preschool: warm sunflower */
+  --color-kinder: #e39500;
+  --color-kinder-soft: #fff2d3;
+  --color-kinder-ink: #5f3b00;
+  --color-coral: #ee6a4d;
+  --color-sun: #f5b400;
+  --color-sky: #3a8dde;
+
+  /* School: fresh green, graph paper */
+  --color-school: #1b9447;
+  --color-school-soft: #e4f3e9;
+  --color-school-ink: #0c4a25;
+  --color-school-grid: #c6e4cf;
+
+  /* University: deep ink-blue, chalkboard */
+  --color-uni: #2a62b0;
+  --color-uni-soft: #e5edf8;
+  --color-uni-ink: #10294d;
+  --color-uni-night: #0f2748;
+  --color-uni-glow: #6ccbf2;
+
+  /* Place value — the textbook's colours (O‘M violet, M green, Y pink, O‘ orange, B blue).
+     base = fills/borders · soft = panels · tint = coins/cards · ink = text on them */
+  --color-pv0: #34b3ea; /* birlar */
+  --color-pv0-soft: #e8f7fd;
+  --color-pv0-tint: #c2e9fa;
+  --color-pv0-ink: #075a80;
+  --color-pv1: #f7a12e; /* oʻnlar */
+  --color-pv1-soft: #fff4e3;
+  --color-pv1-tint: #fdd9a6;
+  --color-pv1-ink: #874600;
+  --color-pv2: #ee6aa7; /* yuzlar */
+  --color-pv2-soft: #fdeef5;
+  --color-pv2-tint: #f9cbe0;
+  --color-pv2-ink: #8f1d55;
+  --color-pv3: #4cb050; /* minglar */
+  --color-pv3-soft: #eaf7ea;
+  --color-pv3-tint: #c3e8c4;
+  --color-pv3-ink: #1d6522;
+  --color-pv4: #9d86da; /* oʻn minglar */
+  --color-pv4-soft: #f3effc;
+  --color-pv4-tint: #ddd3f6;
+  --color-pv4-ink: #4a2f91;
+  --color-pv5: #f26b4f; /* yuz minglar */
+  --color-pv5-soft: #fdefeb;
+  --color-pv5-tint: #f9cbbf;
+  --color-pv5-ink: #8e2c15;
+
+  /* Lesson ("book") palette: cream page, orange headings, sky/pink number pills */
+  --color-book: #fff9ea;
+  --color-book-line: #efe3c4;
+  --color-book-orange: #f2711c;
+  --color-book-orange-deep: #c4560b;
+  --color-book-sky: #cdeefb;
+  --color-book-sky-ink: #0a4f6e;
+  --color-book-pink: #fbd5e6;
+  --color-book-pink-ink: #8f1d55;
+  --color-good: #43b04a;
+  --color-good-deep: #2e8a35;
+  --color-good-soft: #e5f6e3;
+  --color-good-ink: #1c5e22;
+  --color-bad: #e5484d;
+  --color-bad-soft: #fdecec;
+  --color-bad-ink: #a51d22;
+
+  --radius-card: 1.75rem;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --shadow-card: 0 1px 2px rgb(14 27 44 / 0.04), 0 4px 16px -4px rgb(14 27 44 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(14 27 44 / 0.04), 0 24px 48px -16px rgb(14 27 44 / 0.18);
+
+  /* Entrance: works without JavaScript, so content never waits for hydration. */
+  --animate-rise: rise 0.8s var(--ease-out-quart) both;
+
+  /* "Press me" ring around the one active element in a lesson step. */
+  --animate-nudge: nudge 1.6s ease-out infinite;
+  /* Gentle bobbing for illustrations. */
+  --animate-float: float 4.5s ease-in-out infinite;
+
+  @keyframes nudge {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.98);
+    }
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(1.12);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8%) rotate(-4deg);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  /* Nunito has no ʻ ʼ (Uzbek oʻ, gʻ, taʼlim) — Onest supplies those glyphs. */
+  --font-book: var(--font-nunito), var(--font-onest), ui-rounded, ui-sans-serif, sans-serif;
+  --font-heading: var(--font-onest), ui-sans-serif, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    @apply font-sans;
+  }
+
+  body {
+    background: var(--color-paper);
+    font-family: var(--font-sans);
+    @apply bg-background text-foreground;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-brand) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  /* Accessibility settings (set by the a11y menu, applied before first paint) */
+  html[data-fs="1"] {
+    font-size: 112.5%;
+  }
+  html[data-fs="2"] {
+    font-size: 125%;
+  }
+  html[data-gray="1"] {
+    filter: grayscale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* Fine dot grid for artwork panels, fading towards the edges. */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(14 27 44 / 0.13) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 80%);
+}
+
+/* Graph-paper background that fades out from the top. */
+@utility bg-graph {
+  background-image:
+    linear-gradient(to right, rgb(14 27 44 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(14 27 44 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* ==========================================================================
+   View transitions (React <ViewTransition>)
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-out-quart);
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* shadcn/ui variables, mapped onto the site palette */
+:root {
+  --background: #fff9ea;
+  --foreground: #0e1b2c;
+  --card: #ffffff;
+  --card-foreground: #0e1b2c;
+  --popover: #ffffff;
+  --popover-foreground: #0e1b2c;
+  --primary: #0e1b2c;
+  --primary-foreground: #ffffff;
+  --secondary: #f6efdc;
+  --secondary-foreground: #0e1b2c;
+  --muted: #f6efdc;
+  --muted-foreground: #5d6b7d;
+  --accent: #f6efdc;
+  --accent-foreground: #0e1b2c;
+  --destructive: #d93a3f;
+  --border: #ece2c9;
+  --input: #ece2c9;
+  --ring: #0a6f9e;
+  --radius: 0.625rem;
 }

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# source textbooks (copyrighted, used only as reference while building lessons)
+/data/
