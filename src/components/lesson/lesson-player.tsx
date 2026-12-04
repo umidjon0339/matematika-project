@@ -72,7 +72,7 @@ const subscribeFs = (cb: () => void) => {
 };
 const noop = () => () => {};
 
-function useFullscreen() {
+export function useFullscreen() {
   const on = useSyncExternalStore(subscribeFs, () => !!document.fullscreenElement, () => false);
   const supported = useSyncExternalStore(noop, () => !!document.fullscreenEnabled, () => false);
   const enter = () => document.documentElement.requestFullscreen?.().catch(() => {});
