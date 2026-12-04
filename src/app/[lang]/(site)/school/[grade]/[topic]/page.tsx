@@ -8,6 +8,7 @@ import { LevelPage } from "@/components/level-page";
 import { ArtCard } from "@/components/art-card";
 import { topicHubArt } from "@/components/artwork";
 import { hasTopic, lessonFor, topicsWithContent, workbookPlayerFor } from "@/lessons";
+import { gamesFor, hasGames } from "@/games";
 
 export async function generateStaticParams() {
   return topicsWithContent().map(({ grade, slug }) => ({ grade: String(grade), topic: slug }));
@@ -73,7 +74,15 @@ export default async function TopicHubPage({ params }: PageProps<"/[lang]/school
           />
         </li>
         <li>
-          <ArtCard art={topicHubArt.games} title={t.school.games} description={t.school.gamesText} soon={t.school.soon} index={2} />
+          <ArtCard
+            art={topicHubArt.games}
+            href={hasGames(grade, slug) ? `${base}/games` : undefined}
+            title={t.school.games}
+            meta={hasGames(grade, slug) ? fill(t.play.count, gamesFor(grade, slug).length) : undefined}
+            description={t.school.gamesText}
+            soon={t.school.soon}
+            index={2}
+          />
         </li>
       </ul>
     </LevelPage>

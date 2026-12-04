@@ -32,3 +32,16 @@ export const topicHubArt = {
   workbook: { main: icon("clipboard-text-edit-32"), a: icon("edit-32"), b: icon("checkmark-circle-32"), ...warm },
   games: { main: icon("trophy-48"), a: icon("star-32"), b: icon("puzzle-piece-32"), ...blue },
 } satisfies Record<string, Art>;
+
+const pink = { bg: "bg-linear-to-br from-book-pink to-[#fdf1f7]", accent: "group-hover:bg-book-pink-ink group-focus-visible:bg-book-pink-ink" };
+
+/** Games list of a topic: one card per game. */
+export const gameArt = {
+  blocks: { main: icon("apps-48"), a: icon("number-symbol-square-32"), b: icon("add-starburst-32"), ...green },
+  star: { main: icon("star-48"), a: icon("question-circle-32"), b: icon("lightbulb-32"), ...warm },
+  show: { main: icon("trophy-48"), a: icon("clock-alarm-32"), b: icon("megaphone-loud-32"), ...blue },
+  delivery: { main: icon("briefcase-48"), a: icon("pin-32"), b: icon("flag-32"), ...green },
+  memory: { main: icon("puzzle-piece-48"), a: icon("apps-32"), b: icon("search-sparkle-32"), ...pink },
+  balloons: { main: icon("add-starburst-48"), a: icon("heart-32"), b: icon("weather-sunny-low-48"), ...warm },
+  detective: { main: icon("search-sparkle-48"), a: icon("checkmark-circle-32"), b: icon("dismiss-circle-32"), ...blue },
+} satisfies Record<string, Art>;

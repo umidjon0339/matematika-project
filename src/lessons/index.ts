@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import type { LessonLabels } from "@/components/lesson/lesson-player";
 import { gradeTopics } from "@/content/topics";
 import { workbookFor } from "@/content/workbook";
+import { hasGames } from "@/games";
 import { Recall100000 } from "./grade-5/recall-100000";
 import { WorkbookEslang } from "./grade-5/workbook-eslang";
 
@@ -27,7 +28,7 @@ export const workbookPlayerFor = (grade: number, slug: string) =>
 
 /** A topic opens (to its textbook / workbook / games hub) once it has any content. */
 export const hasTopic = (grade: number, slug?: string) =>
-  !!slug && (!!lessonFor(grade, slug) || !!workbookPlayerFor(grade, slug));
+  !!slug && (!!lessonFor(grade, slug) || !!workbookPlayerFor(grade, slug) || hasGames(grade, slug));
 
 /** All topics with content, for static generation. */
 export const topicsWithContent = () =>
