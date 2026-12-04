@@ -11,6 +11,7 @@ export async function generateStaticParams() {
     .map(({ grade, slug }) => ({ grade: String(grade), topic: slug }));
 }
 
+
 async function readTopic(params: PageProps<"/[lang]/school/[grade]/[topic]/book">["params"]) {
   const { grade: g, topic: slug } = await params;
   const grade = Number(g);
