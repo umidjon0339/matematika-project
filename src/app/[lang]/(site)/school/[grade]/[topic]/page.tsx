@@ -57,7 +57,7 @@ async function TopicContent({ params }: { params: Params }) {
       key: "book",
       art: <BookArt />,
       title: t.school.book,
-      meta: fill(t.school.pageN, topic.page),
+      meta: topic.page ? fill(t.school.pageN, topic.page) : undefined,
       text: t.school.bookText,
       href: has.book ? `${base}/book` : undefined,
     },

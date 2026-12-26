@@ -22,6 +22,7 @@ const materialIcons = { book: BookOpenIcon, workbook: NotePencilIcon, games: Puz
 export function TopicRow({
   lesson,
   number,
+  numbered,
   locale,
   href,
   materials,
@@ -30,10 +31,12 @@ export function TopicRow({
 }: {
   lesson: Lesson;
   number: number;
+  /** Show the number even on review / problem rows. */
+  numbered?: boolean;
   locale: Locale;
   href?: string;
   materials?: TopicMaterials;
-  labels: { page: string; soon: string; content: string; materials: Record<keyof TopicMaterials, string> };
+  labels: { page?: string; soon: string; content: string; materials: Record<keyof TopicMaterials, string> };
   delay?: number;
 }) {
   const KindIcon = lesson.kind === "review" ? ArrowCounterClockwiseIcon : LightbulbIcon;
@@ -52,7 +55,7 @@ export function TopicRow({
           href ? badge : "bg-sunken text-ink-4",
         )}
       >
-        {lesson.kind ? <KindIcon aria-hidden="true" size={18} weight="bold" /> : number}
+        {lesson.kind && !numbered ? <KindIcon aria-hidden="true" size={18} weight="bold" /> : number}
       </span>
 
       <span className="min-w-0 flex-1">
@@ -63,10 +66,10 @@ export function TopicRow({
           {lesson.subtitle && (
             <>
               <span>{lesson.title[locale]}</span>
-              <span aria-hidden="true">·</span>
+              {labels.page && <span aria-hidden="true">·</span>}
             </>
           )}
-          <span>{labels.page}</span>
+          {labels.page && <span>{labels.page}</span>}
         </span>
       </span>
 
@@ -125,7 +128,7 @@ export function ChapterCard({
   children,
 }: {
   id: string;
-  badge: string;
+  badge?: string;
   title: string;
   meta: string;
   children: React.ReactNode;
@@ -133,7 +136,7 @@ export function ChapterCard({
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 overflow-hidden rounded-[1.5rem] bg-surface shadow-card ring-1 ring-line">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-sunken/40 px-4 py-4 sm:px-6">
-        <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-on-brand">{badge}</span>
+        {badge && <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-on-brand">{badge}</span>}
         <h2 id={`${id}-title`} className="min-w-0 flex-1 text-lg leading-snug font-semibold tracking-[-0.015em] text-ink sm:text-xl">
           {title}
         </h2>

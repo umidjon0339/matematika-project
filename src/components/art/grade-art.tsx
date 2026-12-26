@@ -7,6 +7,8 @@ const tones: Record<Band, { face: string; side: string; ink: string }> = {
   upper: { face: "fill-art-sky-soft", side: "fill-art-sky", ink: "fill-art-sky" },
 };
 
+
+
 /** A grade's number as a big block, with a few shapes floating around it. */
 export function GradeArt({ grade, band }: { grade: number; band: Band }) {
   const tone = tones[band];

@@ -139,6 +139,7 @@ const uz = {
   school: {
     grade: "{n}-sinf",
     chapters: "{n} bob",
+    quarters: "{n} chorak",
     topics: "{n} mavzu",
     book: "Darslik",
     workbook: "Mashq daftari",

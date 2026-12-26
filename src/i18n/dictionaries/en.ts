@@ -141,6 +141,7 @@ const en: Dictionary = {
   school: {
     grade: "Grade {n}",
     chapters: "{n} chapters",
+    quarters: "{n} quarters",
     topics: "{n} topics",
     book: "Textbook",
     workbook: "Workbook",

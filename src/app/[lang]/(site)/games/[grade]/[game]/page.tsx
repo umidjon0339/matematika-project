@@ -87,7 +87,7 @@ async function Content({ params }: { params: Props["params"] }) {
                       {(topic.subtitle ?? topic.title)[locale]}
                     </span>
                     <span className="mt-1 block text-[13px] text-ink-3">
-                      {[chapter?.title[locale], fill(t.school.pageN, topic.page)].filter(Boolean).join(" · ")}
+                      {[chapter?.title[locale], topic.page && fill(t.school.pageN, topic.page)].filter(Boolean).join(" · ")}
                     </span>
                   </span>
                   <span
