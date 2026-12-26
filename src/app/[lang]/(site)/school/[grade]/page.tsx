@@ -64,7 +64,7 @@ async function GradeContent({ params }: { params: Params }) {
         art={<GradeArt grade={grade} band={band} />}
       >
         <ul className="flex flex-wrap gap-2">
-          <li className={chip}>{fill(t.school.chapters, chapters.length)}</li>
+          <li className={chip}>{fill(chapters[0]?.plan ? t.school.quarters : t.school.chapters, chapters.length)}</li>
           <li className={chip}>{fill(t.school.topics, lessons.length)}</li>
           <li className={`${chip} text-brand`}>{fill(t.school.ready, ready)}</li>
         </ul>
@@ -96,7 +96,7 @@ async function GradeContent({ params }: { params: Params }) {
               <ChapterCard
                 key={i}
                 id={`chapter-${i + 1}`}
-                badge={fill(t.school.chapter, i + 1)}
+                badge={chapter.plan ? undefined : fill(t.school.chapter, i + 1)}
                 title={chapter.title[locale]}
                 meta={fill(t.school.topics, chapter.lessons.length)}
               >
@@ -107,12 +107,13 @@ async function GradeContent({ params }: { params: Params }) {
                     <TopicRow
                       key={j}
                       lesson={lesson}
-                      number={lessonNo}
+                      number={chapter.plan ? j + 1 : lessonNo}
+                      numbered={chapter.plan}
                       locale={locale}
                       href={open ? `${base}/${lesson.slug}` : undefined}
                       materials={open ? topicMaterials(grade, lesson.slug) : undefined}
                       labels={{
-                        page: fill(t.school.pageN, lesson.page),
+                        page: lesson.page ? fill(t.school.pageN, lesson.page) : undefined,
                         soon: t.school.soon,
                         content: t.school.content,
                         materials: { book: t.school.book, workbook: t.school.workbook, games: t.school.games },

@@ -32,9 +32,11 @@ export type Material = "book" | "video" | "workbook" | "games" | "test";
 export type GradeTopic = {
   slug: string;
   title: string;
-  page: number;
+  page?: number;
   kind?: "review" | "problem";
   number: number;
+  /** Show the number even on review / problem rows. */
+  numbered?: boolean;
   /** Topic page in the teacher area; absent while the topic has no content. */
   href?: string;
   links: Partial<Record<Material, string>>;
@@ -43,7 +45,7 @@ export type GradeTopic = {
 
 export type GradeChapter = {
   title: string;
-  badge: string;
+  badge?: string;
   topics: GradeTopic[];
 };
 
@@ -206,8 +208,9 @@ function TopicRow({
   labels: GradeTopicsLabels;
 }) {
   const theme = bandTheme[band];
-  const KindIcon =
-    topic.kind === "review"
+  const KindIcon = topic.numbered
+    ? null
+    : topic.kind === "review"
       ? ArrowCounterClockwiseIcon
       : topic.kind === "problem"
         ? LightbulbIcon
@@ -256,9 +259,11 @@ function TopicRow({
           <span className="block text-base leading-snug font-semibold text-pretty text-ink sm:text-[1.0625rem]">
             {topic.title}
           </span>
-          <span className="mt-0.5 block text-[13px] text-ink-3">
-            {fill(labels.page, topic.page)}
-          </span>
+          {topic.page && (
+            <span className="mt-0.5 block text-[13px] text-ink-3">
+              {fill(labels.page, topic.page)}
+            </span>
+          )}
         </Action>
 
         <Action
@@ -386,7 +391,7 @@ export function GradeTopics({
       <AnimatePresence initial={false} mode="popLayout">
         {shown.map((chapter) => (
           <motion.section
-            key={chapter.badge}
+            key={chapter.title}
             layout={!reduce}
             initial={reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -403,14 +408,16 @@ export function GradeTopics({
                 theme.wash,
               )}
             >
-              <span
-                className={cn(
-                  "rounded-full px-2.5 py-1 text-xs font-bold",
-                  theme.solid,
-                )}
-              >
-                {chapter.badge}
-              </span>
+              {chapter.badge && (
+                <span
+                  className={cn(
+                    "rounded-full px-2.5 py-1 text-xs font-bold",
+                    theme.solid,
+                  )}
+                >
+                  {chapter.badge}
+                </span>
+              )}
               <h2 className="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight text-ink">
                 {chapter.title}
               </h2>

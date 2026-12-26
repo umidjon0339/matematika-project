@@ -1,4 +1,5 @@
 import type { Localized } from "@/i18n/config";
+import { yearPlan } from "./year-plan";
 
 /**
  * Table of contents per grade, following the state textbook.
@@ -7,14 +8,21 @@ import type { Localized } from "@/i18n/config";
  */
 export type Lesson = {
   title: Localized;
-  page: number;
+  /** Absent for lessons without textbook pages (tests, projects). */
+  page?: number;
   kind?: "review" | "problem";
   /** URL segment of the topic page, e.g. /uz/school/5/recall-100000 */
   slug?: string;
   /** What the topic is about, when the title alone is generic ("Eslang"). */
   subtitle?: Localized;
 };
-export type Chapter = { title: Localized; page: number; lessons: Lesson[] };
+export type Chapter = {
+  title: Localized;
+  page?: number;
+  lessons: Lesson[];
+  /** A quarter of the calendar plan: every row is a numbered lesson hour, reviews included. */
+  plan?: boolean;
+};
 
 const review = (page: number, slug?: string, subtitle?: Localized): Lesson => ({
   title: { uz: "Eslang", ru: "Вспомните", en: "Recall" },
@@ -44,20 +52,8 @@ const wordProblems = (page: number, slug: string, subtitle: Localized): Lesson =
 });
 
 export const gradeTopics: Partial<Record<number, Chapter[]>> = {
-  // "Matematika", 1-sinf, I qism (I. V. Repyova) — darslar 1–5.
-  1: [
-    {
-      title: { uz: "I qism", ru: "Часть I", en: "Part I" },
-      page: 4,
-      lessons: [
-        { title: { uz: "Predmetlarning xossalari", ru: "Свойства предметов", en: "Properties of objects" }, page: 4, slug: "object-properties" },
-        { title: { uz: "Oʻxshashlik va farq", ru: "Сходство и различие", en: "Similarity and difference" }, page: 6, slug: "similarity-difference" },
-        { title: { uz: "Predmetlarning joylashishi", ru: "Расположение предметов", en: "Position of objects" }, page: 8, slug: "object-positions" },
-        { title: { uz: "Predmetlar sanogʻi", ru: "Счёт предметов", en: "Counting objects" }, page: 10, slug: "counting-objects" },
-        { title: { uz: "Yassi va hajmli shakllar", ru: "Плоские и объёмные фигуры", en: "Flat and solid shapes" }, page: 12, slug: "flat-solid-shapes" },
-      ],
-    },
-  ],
+  // Grades 1–4: one chapter per quarter, from the calendar plans.
+  ...yearPlan,
   5: [
     {
       title: { uz: "Natural sonlar", ru: "Натуральные числа", en: "Natural numbers" },

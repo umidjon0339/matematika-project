@@ -141,6 +141,7 @@ const ru: Dictionary = {
   school: {
     grade: "{n} класс",
     chapters: "Глав: {n}",
+    quarters: "Четвертей: {n}",
     topics: "Тем: {n}",
     book: "Учебник",
     workbook: "Рабочая тетрадь",

@@ -149,11 +149,6 @@ export function TeacherSchool({
   role?: AreaRole;
 }) {
   const groups = gradeGroups(t, locale);
-  const topicCount = (n: number) =>
-    (gradeTopics[n] ?? [])
-      .flatMap((c) => c.lessons)
-      .filter((l) => hasTopic(n, l.slug)).length;
-  // A grade still in the works shows how many topics its textbook has, if known.
   const lessonCount = (n: number) =>
     (gradeTopics[n] ?? []).flatMap((c) => c.lessons).length;
 
@@ -194,11 +189,9 @@ export function TeacherSchool({
                 label={grade.label}
                 band={group.band}
                 meta={
-                  grade.available
-                    ? fill(t.school.topics, topicCount(grade.n))
-                    : lessonCount(grade.n)
-                      ? fill(t.school.topics, lessonCount(grade.n))
-                      : undefined
+                  lessonCount(grade.n)
+                    ? fill(t.school.topics, lessonCount(grade.n))
+                    : undefined
                 }
                 href={
                   grade.available
@@ -235,7 +228,7 @@ export function TeacherGrade({
     let no = 0;
     return {
       title: chapter.title[locale],
-      badge: fill(t.school.chapter, ci + 1),
+      badge: chapter.plan ? undefined : fill(t.school.chapter, ci + 1),
       topics: chapter.lessons.map((lesson, li) => {
         if (!lesson.kind) no++;
         const open = hasTopic(grade, lesson.slug);
@@ -250,7 +243,8 @@ export function TeacherGrade({
           title: (lesson.subtitle ?? lesson.title)[locale],
           page: lesson.page,
           kind: lesson.kind,
-          number: no,
+          number: chapter.plan ? li + 1 : no,
+          numbered: chapter.plan,
           href: open ? base : undefined,
           links: {
             book: m.book ? `${base}/book` : undefined,
@@ -342,7 +336,7 @@ export function TeacherTopic({
       key: "book",
       art: <BookArt />,
       title: t.school.book,
-      meta: fill(t.school.pageN, topic.page),
+      meta: topic.page ? fill(t.school.pageN, topic.page) : undefined,
       text: t.school.bookText,
       href: has.book ? `${base}/book` : undefined,
     },
@@ -391,7 +385,7 @@ export function TeacherTopic({
           .join(" · ")}
         title={title}
         text={t.school.hubText}
-        chips={[fill(t.school.pageN, topic.page)]}
+        chips={topic.page ? [fill(t.school.pageN, topic.page)] : undefined}
         aside={<GradeIllustration grade={grade} />}
       />
 

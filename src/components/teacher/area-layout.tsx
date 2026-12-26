@@ -74,7 +74,7 @@ function schoolNav(t: Dictionary, locale: Locale, role: AreaRole): SchoolNav {
           return {
             key: lesson.slug ?? `${chapter.title.en}-${li}`,
             title: (lesson.subtitle ?? lesson.title)[locale],
-            number: lesson.kind ? undefined : no,
+            number: chapter.plan ? li + 1 : lesson.kind ? undefined : no,
             href: open ? href : undefined,
             pages: (["book", "video", "workbook", "games"] as const)
               .filter((k) => m[k])
